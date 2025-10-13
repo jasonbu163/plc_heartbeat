@@ -11,19 +11,19 @@ def post_model():
     # 输入额外的库排号列表
     # 输入额外的库排号列表
     st.subheader('输入额外的库排号列表')
-    # if 'warehouse_status_0' not in st.session_state:
-    #     st.session_state.warehouse_status_0 = '0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0'
+    if 'warehouse_status_0' not in st.session_state:
+        st.session_state.warehouse_status_0 = '0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0'
     if 'warehouse_status_1' not in st.session_state:
         st.session_state.warehouse_status_1 = '0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0'
     if 'warehouse_status_2' not in st.session_state:
         st.session_state.warehouse_status_2 = '0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0'
-    # if 'warehouse_status_3' not in st.session_state:
-    #     st.session_state.warehouse_status_3 = '0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0'
+    if 'warehouse_status_3' not in st.session_state:
+        st.session_state.warehouse_status_3 = '0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0'
     
-    # st.session_state.warehouse_status_0 = st.text_input('库排号列表 0 (用逗号分隔)', st.session_state.warehouse_status_0)
+    st.session_state.warehouse_status_0 = st.text_input('库排号列表 0 (用逗号分隔)', st.session_state.warehouse_status_0)
     st.session_state.warehouse_status_1 = st.text_input('库排号列表 1 (用逗号分隔)', st.session_state.warehouse_status_1)
     st.session_state.warehouse_status_2 = st.text_input('库排号列表 2 (用逗号分隔)', st.session_state.warehouse_status_2)
-    # st.session_state.warehouse_status_3 = st.text_input('库排号列表 3 (用逗号分隔)', st.session_state.warehouse_status_3)
+    st.session_state.warehouse_status_3 = st.text_input('库排号列表 3 (用逗号分隔)', st.session_state.warehouse_status_3)
     
     # 输入基础信息
     st.subheader('输入任务详细信息')
@@ -101,18 +101,18 @@ def post_model():
         tasks = [{'No': task['task_no'], 'Description': [{'warehouseStatus': task['warehouseStatus'],'Type': task['task_type'], 'target': task['target'], 'in_pos': task['in_pos'], 'out_pos': task['out_pos']}]} for task in st.session_state.tasks]
         
         # 将输入的字符串转换为列表
-        # warehouse_status_list_0 = list(map(int, st.session_state.warehouse_status_0.split(','))) if st.session_state.warehouse_status_0 else []
+        warehouse_status_list_0 = list(map(int, st.session_state.warehouse_status_0.split(','))) if st.session_state.warehouse_status_0 else []
         warehouse_status_list_1 = list(map(int, st.session_state.warehouse_status_1.split(','))) if st.session_state.warehouse_status_1 else []
         warehouse_status_list_2 = list(map(int, st.session_state.warehouse_status_2.split(','))) if st.session_state.warehouse_status_2 else []
-        # warehouse_status_list_3 = list(map(int, st.session_state.warehouse_status_3.split(','))) if st.session_state.warehouse_status_3 else []
+        warehouse_status_list_3 = list(map(int, st.session_state.warehouse_status_3.split(','))) if st.session_state.warehouse_status_3 else []
         
         # 构建整个请求的数据结构
         data = {
             "warehouseStatus": [
-                # warehouse_status_list_0,
+                warehouse_status_list_0,
                 warehouse_status_list_1,
                 warehouse_status_list_2,
-                # warehouse_status_list_3
+                warehouse_status_list_3
             ],
             "StackerPosition": stacker_position,
             "Tasks": tasks
@@ -122,7 +122,7 @@ def post_model():
         st.json(data)  # 显示将要发送的数据
         
         # 发送 POST 请求到 Flask 后端
-        response = requests.post('http://127.0.0.1:5000', json=data)
+        response = requests.post('http://127.0.0.1:5000/process_tasks', json=data)
         
         if response.status_code == 200:
             result = response.json()

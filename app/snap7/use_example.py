@@ -1,5 +1,5 @@
 import snap7
-from snap7.util import *
+from snap7.util import set_int, set_bool, set_real, get_int, get_bool, get_real
 
 def plc_connect(ip, rack=0, slot=1):
     client = snap7.client.Client()
