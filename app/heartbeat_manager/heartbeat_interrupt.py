@@ -1,4 +1,4 @@
-# src/heartbeat_manager/heartbeat_interrupt.py
+# app/heartbeat_manager/heartbeat_interrupt.py
 import threading
 import time
 
@@ -47,6 +47,7 @@ class HeartWithbeatInterrupt:
 
 
 if __name__ == "__main__":
+    
     heartbeat_system = HeartWithbeatInterrupt()
     heartbeat_system.start()
 

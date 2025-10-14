@@ -84,8 +84,12 @@ def setup_logging():
     # 主logger配置
     logger = logging.getLogger()
     logger.setLevel(logging.DEBUG)
-    formatter = logging.Formatter(
+    file_formatter = logging.Formatter(
         fmt="[%(asctime)s - %(name)s - %(levelname)s] %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S"
+    )
+    console_formatter = logging.Formatter(
+        fmt="[%(asctime)s - %(levelname)s] %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S"
     )
 
@@ -97,7 +101,7 @@ def setup_logging():
         encoding="utf-8"
     )
     all_handler.setLevel(logging.DEBUG)
-    all_handler.setFormatter(formatter)
+    all_handler.setFormatter(file_formatter)
 
     # 错误日志文件处理器（仅记录 ERROR 级别及以上的日志）
     error_handler = RotatingFileHandler(
@@ -107,12 +111,12 @@ def setup_logging():
         encoding="utf-8"
     )
     error_handler.setLevel(logging.ERROR)
-    error_handler.setFormatter(formatter)
+    error_handler.setFormatter(file_formatter)
 
     # 控制台处理器（仅显示 INFO 及以上级别的日志）
     console_handler = logging.StreamHandler()
     console_handler.setLevel(logging.INFO)
-    console_handler.setFormatter(formatter)
+    console_handler.setFormatter(console_formatter)
 
     # 清除旧处理器
     logger.handlers.clear()

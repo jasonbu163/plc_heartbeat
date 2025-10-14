@@ -1,3 +1,4 @@
+# app/snap7/connection/connection_base.py
 import time
 
 from snap7.client import Client

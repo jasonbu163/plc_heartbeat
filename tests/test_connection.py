@@ -8,7 +8,7 @@ import asyncio
 import time
 import struct
 
-from app.connection import ConnectionBase
+from app.snap7.connection import ConnectionBase
 
 async def test_db(plc: ConnectionBase):
 
