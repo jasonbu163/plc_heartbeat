@@ -18,7 +18,7 @@ async def lifespan(app: FastAPI):
     # 初始化应用状态，用于在路由和后台任务间安全地共享数据
     app.state.current_message = "心跳"
     app.state.is_running = True
-    app.state.plc = Connection(host="192.168.")
+    app.state.plc = Connection(host="192.168.103.188")
     
     # 创建并启动后台心跳任务
     heartbeat_task = asyncio.create_task(heartbeat_printer(app))

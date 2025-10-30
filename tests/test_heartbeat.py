@@ -11,7 +11,7 @@ from app.snap7 import Connection
 from app.heartbeat_manager.async_plc_heartbeat import AsyncHeartbeatSystem
 
 async def test_async_plc_heartbeat() -> None:
-    plc = Connection("192.168.31.188")
+    plc = Connection("192.168.103.188")
     plc.connect()
     heartbeat_system = AsyncHeartbeatSystem(plc_connector=plc)
     

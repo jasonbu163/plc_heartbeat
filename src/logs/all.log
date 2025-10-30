@@ -4130,3 +4130,47 @@
 [2025-10-14 10:48:01 - snap7.client - DEBUG] db_read, db_number:2, start:6, size:2
 [2025-10-14 10:48:01 - app.heartbeat_manager.async_plc_heartbeat - INFO] [Task-79] 789
 [2025-10-14 10:48:02 - snap7.client - INFO] destroying snap7 client
+[2025-10-15 10:31:35 - asyncio - DEBUG] Using proactor: IocpProactor
+[2025-10-15 10:31:35 - snap7.client - INFO] creating snap7 client
+[2025-10-15 10:31:35 - app.snap7.connection.connection_base - INFO] 正在连接到PLC - Host：192.168.103.188 Rack：0 Slot：1
+[2025-10-15 10:31:35 - app.snap7.connection.connection_base - DEBUG] 尝试连接：1/3 - 192.168.103.188
+[2025-10-15 10:31:35 - snap7.client - INFO] creating snap7 client
+[2025-10-15 10:31:35 - snap7.client - INFO] destroying snap7 client
+[2025-10-15 10:31:35 - snap7.client - INFO] connecting to 192.168.103.188:102 rack 0 slot 1
+[2025-10-15 10:31:35 - snap7.client - DEBUG] setting param number 2 to 102
+[2025-10-15 10:31:35 - app.snap7.connection.connection_base - DEBUG] CPU信息 - <S7CpuInfo ModuleTypeName: b'CPU 1511C-1 PN' SerialNumber: b'10S C-c109924920' ASName: b'S7-1500/ET200MP station_' Copyright: b'Original Siemens Equipment' ModuleName: b'PLC_1'>
+[2025-10-15 10:31:35 - app.snap7.connection.connection_base - INFO] PLC连接成功 - 192.168.103.188
+[2025-10-15 10:31:35 - app.snap7.connection.connection_base - DEBUG] Read DB2@6, data is an integer.
+[2025-10-15 10:31:35 - snap7.client - DEBUG] db_read, db_number:2, start:6, size:2
+[2025-10-15 10:31:35 - app.heartbeat_manager.async_plc_heartbeat - INFO] [Task-1] 0
+[2025-10-15 10:31:36 - app.snap7.connection.connection_base - DEBUG] Read DB2@6, data is an integer.
+[2025-10-15 10:31:36 - snap7.client - DEBUG] db_read, db_number:2, start:6, size:2
+[2025-10-15 10:31:36 - app.heartbeat_manager.async_plc_heartbeat - INFO] [Task-2] 0
+[2025-10-15 10:31:37 - app.snap7.connection.connection_base - DEBUG] Read DB2@6, data is an integer.
+[2025-10-15 10:31:37 - snap7.client - DEBUG] db_read, db_number:2, start:6, size:2
+[2025-10-15 10:31:37 - app.heartbeat_manager.async_plc_heartbeat - INFO] [Task-3] 0
+[2025-10-15 10:31:38 - app.snap7.connection.connection_base - DEBUG] Read DB2@6, data is an integer.
+[2025-10-15 10:31:38 - snap7.client - DEBUG] db_read, db_number:2, start:6, size:2
+[2025-10-15 10:31:38 - app.heartbeat_manager.async_plc_heartbeat - INFO] [Task-4] 0
+[2025-10-15 10:31:39 - app.snap7.connection.connection_base - DEBUG] Read DB2@6, data is an integer.
+[2025-10-15 10:31:39 - snap7.client - DEBUG] db_read, db_number:2, start:6, size:2
+[2025-10-15 10:31:39 - app.heartbeat_manager.async_plc_heartbeat - INFO] [Task-5] 0
+[2025-10-15 10:31:40 - app.snap7.connection.connection_base - DEBUG] Write DB2.6, data is 123.
+[2025-10-15 10:31:40 - snap7.client - DEBUG] db_read, db_number:2, start:6, size:2
+[2025-10-15 10:31:40 - snap7.client - DEBUG] db_write db_number:2 start:6 size:2 data:bytearray(b'\x00{')
+[2025-10-15 10:31:40 - app.snap7.connection.connection_base - DEBUG] Read DB2@6, data is an integer.
+[2025-10-15 10:31:40 - snap7.client - DEBUG] db_read, db_number:2, start:6, size:2
+[2025-10-15 10:31:40 - app.snap7.connection.connection_base - INFO] 写入DB块的整数成功 - DB2@6 = 123
+[2025-10-15 10:31:40 - app.snap7.connection.connection_base - DEBUG] Read DB2@6, data is an integer.
+[2025-10-15 10:31:40 - snap7.client - DEBUG] db_read, db_number:2, start:6, size:2
+[2025-10-15 10:31:40 - app.heartbeat_manager.async_plc_heartbeat - INFO] [Task-6] 123
+[2025-10-15 10:31:41 - app.snap7.connection.connection_base - DEBUG] Read DB2@6, data is an integer.
+[2025-10-15 10:31:41 - snap7.client - DEBUG] db_read, db_number:2, start:6, size:2
+[2025-10-15 10:31:41 - app.heartbeat_manager.async_plc_heartbeat - INFO] [Task-7] 123
+[2025-10-15 10:31:42 - app.snap7.connection.connection_base - DEBUG] Read DB2@6, data is an integer.
+[2025-10-15 10:31:42 - snap7.client - DEBUG] db_read, db_number:2, start:6, size:2
+[2025-10-15 10:31:42 - app.heartbeat_manager.async_plc_heartbeat - INFO] [Task-8] 123
+[2025-10-15 10:31:43 - app.snap7.connection.connection_base - DEBUG] Read DB2@6, data is an integer.
+[2025-10-15 10:31:43 - snap7.client - DEBUG] db_read, db_number:2, start:6, size:2
+[2025-10-15 10:31:43 - app.heartbeat_manager.async_plc_heartbeat - INFO] [Task-9] 123
+[2025-10-15 10:31:43 - snap7.client - INFO] destroying snap7 client
